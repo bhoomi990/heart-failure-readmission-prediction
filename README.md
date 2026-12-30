@@ -1,31 +1,69 @@
-# heart-failure-readmission-prediction
-Predicting 30-day heart failure readmission using Logistic Regression, KNN and Decision Tree (Python, scikit-learn)
 # Heart Failure 30-Day Readmission Prediction
 
-Predicts whether a heart failure patient will be readmitted within 30 days of discharge.
+An end-to-end machine learning study exploring whether a patient is likely to be readmitted within 30 days after discharge for heart failure. The project compares three classical classification algorithms and evaluates performance with metrics suited to an imbalanced classification problem.
 
-## Dataset
-12,000 patient records, 36 columns. 30% of patients were readmitted.
+> **Important:** This is an educational machine-learning project, not a clinical decision-support system. The dataset and model must not be used to make medical decisions. Verify the dataset's provenance and suitability before interpreting its results as real-world clinical evidence.
 
-## What I did
-- Explored the data and checked for data leakage
-- Encoded and scaled features using a scikit-learn pipeline
-- Trained Logistic Regression, KNN and Decision Tree
-- Tuned hyperparameters with 5-fold cross-validation
-- Compared class weights and decision thresholds
+## Project overview
 
-## Results (test set)
+- **Task:** Binary classification of 30-day readmission
+- **Dataset:** 12,000 records and 36 columns, as documented in the project
+- **Target prevalence:** Approximately 30% readmitted, as documented in the project
+- **Models:** Logistic Regression, K-Nearest Neighbors (KNN), and Decision Tree
+- **Workflow:** Exploratory analysis, preprocessing, leakage checks, cross-validation, hyperparameter tuning, and model comparison
 
-| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
-|---|---|---|---|---|---|
+## Results
+
+The following values are the test-set results currently recorded for this project:
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
 | Logistic Regression | 0.895 | 0.852 | 0.786 | 0.818 | 0.956 |
 | KNN | 0.839 | 0.909 | 0.515 | 0.658 | 0.934 |
 | Decision Tree | 0.844 | 0.749 | 0.724 | 0.736 | 0.899 |
 
-**Best model:** Logistic Regression.
+**Best overall model in the recorded comparison:** Logistic Regression.
 
-## How to run
-Open the notebook in Google Colab, upload the CSV, set its path in `read_csv`, and select Run all.
+Accuracy alone can be misleading when classes are imbalanced, so precision, recall, F1-score, and ROC-AUC are included to provide a broader view. These results should be interpreted in the context of the dataset, split strategy, and validation process.
 
-## Tools
-Python, pandas, scikit-learn, Matplotlib
+## Repository contents
+
+| File | Description |
+|---|---|
+| `Heart_Failure_Readmission_Project.ipynb` | Main notebook containing the analysis and model workflow |
+| `dataset_12000_records.csv` | Dataset used by the notebook |
+
+## Tech stack
+
+- Python
+- Jupyter Notebook / Google Colab
+- pandas
+- scikit-learn
+- Matplotlib
+
+## Run the project
+
+1. Clone or download this repository.
+2. Open `Heart_Failure_Readmission_Project.ipynb` in Jupyter Notebook or Google Colab.
+3. Make the CSV file available in the notebook environment.
+4. Update the notebook's data path if necessary.
+5. Run the notebook cells from top to bottom.
+
+For a local environment, install the main dependencies:
+
+```bash
+pip install pandas scikit-learn matplotlib jupyter
+```
+
+## Suggested next steps
+
+- Add a reproducible environment file and fixed random seeds.
+- Include a confusion matrix and class-wise evaluation.
+- Document the exact train/test split and cross-validation setup.
+- Add feature-importance or model-interpretability analysis.
+- Document the dataset source, licensing, and any synthetic or anonymized nature of the records.
+
+## Author
+
+**Bhoomi Jain**  
+GitHub: [@bhoomi990](https://github.com/bhoomi990)
